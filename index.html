@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Only $5?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="intro">
+  <h1>Why is this phone case only <em>$5</em>?</h1>
+  <p>Scroll down slowly to reveal what is happening.</p>
+  <p style="font-size:28px">↓</p>
+</header>
+
+<section class="scrolly" id="scrolly">
+  <div class="stage" aria-hidden="true">
+    <div class="world" id="world">
+
+      <div class="layer" data-from="0" data-to="3" id="Lphone">
+        <div class="tag" id="tagA" style="left:0;top:22%">Amazon <b>$14.99</b><small>same case · placeholder</small></div>
+        <div class="tag" id="tagT" style="right:0;top:52%">Target <b>$24.99</b><small>same case · placeholder</small></div>
+        <div class="phone" id="phone"><div class="screen">
+          <div class="scr on" id="sFeed"><div class="feed" id="feed">
+            <div class="ad"><i></i><div><b>Spin the wheel!</b>3 free spins left</div></div>
+            <div class="ad"><i></i><div><b>Up to 90% off</b>today only</div></div>
+            <div class="ad"><i></i><div><b>Earbuds $6.12</b>12k+ sold</div></div>
+            <div class="ad hot"><i></i><div><b>Phone case $4.98</b>Free shipping</div></div>
+            <div class="ad"><i></i><div><b>Deal ends 09:59</b>hurry</div></div>
+            <div class="ad"><i></i><div><b>New user gift</b>claim now</div></div>
+            <div class="ad"><i></i><div><b>Lamp $8.40</b>4.8 stars</div></div>
+          </div></div>
+          <div class="scr" id="sProd"><div class="prod">
+            <div class="pimg"><span></span></div>
+            <div class="timer">Lightning deal · 09:59</div>
+            <div><div class="price">$4.98</div><div class="strike">$19.99</div></div>
+            <div style="font-size:12px">Shockproof phone case · free shipping · 7–12 days</div>
+            <div class="buy" id="buy">Buy now</div>
+          </div><div class="tap" id="tap"></div></div>
+        </div></div>
+      </div>
+
+      <div class="layer" data-from="3" data-to="4" id="Lfactory">
+        <svg viewBox="0 0 400 300">
+          <rect x="0" y="0" width="400" height="300" fill="var(--sea)" opacity=".5"/>
+          <path d="M40 210 V130 L90 100 V130 L140 100 V130 L190 100 V130 L240 100 V210Z" fill="var(--land)" stroke="var(--ink)" stroke-width="2"/>
+          <rect x="250" y="70" width="22" height="140" fill="var(--land)" stroke="var(--ink)" stroke-width="2"/>
+          <circle id="smoke" cx="262" cy="55" r="10" fill="var(--mute)" opacity=".4"/>
+          <rect x="20" y="222" width="360" height="14" rx="7" fill="var(--ink)"/>
+          <g id="belt"></g>
+          <text x="40" y="90" font-size="13" font-weight="600" fill="var(--ink)">Factory · Guangdong, China</text>
+          <g transform="translate(280 120)"><rect width="104" height="40" rx="8" fill="var(--or)"/><text x="52" y="17" text-anchor="middle" font-size="11" fill="#fff">cost to make</text><text x="52" y="33" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">$__ ?</text></g>
+          <text x="200" y="270" text-anchor="middle" font-size="12" fill="var(--mute)">your order is one of thousands on this line today</text>
+        </svg>
+      </div>
+
+      <div class="layer" data-from="4" data-to="5" id="Lchain">
+        <div class="chain">
+          <div class="lane old" id="old"><span class="lt">Usual way</span>
+            <div class="nd">Factory<b>$1</b></div><span class="arr">→</span>
+            <div class="nd mid">Exporter<b>$__</b></div><span class="arr">→</span>
+            <div class="nd mid">Wholesaler<b>$__</b></div><span class="arr">→</span>
+            <div class="nd mid">Store<b>$25</b></div>
+          </div>
+          <div class="lane new" id="new" style="opacity:0;transition:opacity .5s"><span class="lt">Temu way</span>
+            <div class="nd">Factory<b>$1</b></div><span class="arr">→</span>
+            <div class="nd t">Temu<b>$4.98</b></div><span class="arr">→</span>
+            <div class="nd">You</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="layer" data-from="5" data-to="6" id="Lflight">
+        <svg viewBox="0 0 400 300">
+          <rect width="400" height="300" fill="var(--sea)"/>
+          <path d="M0 40 Q40 30 70 60 T90 150 Q60 190 0 200Z" fill="var(--land)"/>
+          <path d="M400 50 Q350 60 330 110 T340 220 Q370 250 400 240Z" fill="var(--land)"/>
+          <text x="14" y="120" font-size="13" font-weight="600" fill="var(--ink)">China</text>
+          <text x="346" y="160" font-size="13" font-weight="600" fill="var(--ink)">U.S.</text>
+          <text x="200" y="250" text-anchor="middle" font-size="12" fill="var(--mute)">Pacific Ocean · by air, one small parcel</text>
+          <path id="arc" d="M70 120 Q200 -10 340 140" fill="none" stroke="var(--or)" stroke-width="2.5" stroke-dasharray="6 7"/>
+          <g transform="translate(130 200)"><rect width="140" height="30" rx="15" fill="var(--card)" stroke="var(--ink)"/><text x="70" y="20" text-anchor="middle" font-size="12" fill="var(--ink)">import tax paid: <tspan font-weight="700" fill="var(--or)">$0</tspan></text></g>
+        </svg>
+      </div>
+
+      <div class="layer" data-from="6" data-to="7" id="Lcustoms">
+        <svg viewBox="0 0 400 300">
+          <rect width="400" height="300" fill="var(--land)" opacity=".5"/>
+          <rect x="250" y="90" width="120" height="140" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+          <text x="310" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">U.S. CUSTOMS</text>
+          <rect x="226" y="150" width="14" height="80" fill="var(--ink)"/>
+          <g id="arm"><rect x="40" y="148" width="200" height="12" rx="4" fill="var(--or)"/><rect x="80" y="148" width="20" height="12" fill="#fff"/><rect x="140" y="148" width="20" height="12" fill="#fff"/><rect x="200" y="148" width="20" height="12" fill="#fff"/></g>
+          <line x1="0" y1="230" x2="400" y2="230" stroke="var(--ink)" stroke-width="2"/>
+          <g id="stamp" opacity="0" transform="translate(300 180) rotate(-12)"><rect x="-80" y="-22" width="160" height="44" rx="6" fill="none" stroke="#c8261d" stroke-width="3"/><text y="-3" text-anchor="middle" font-size="13" font-weight="800" fill="#c8261d">DE MINIMIS ENDED</text><text y="13" text-anchor="middle" font-size="11" font-weight="700" fill="#c8261d">2025 · DUTY DUE</text></g>
+          <g transform="translate(40 40)"><rect width="150" height="44" rx="8" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><text x="75" y="18" text-anchor="middle" font-size="11" fill="var(--mute)">price on your screen</text><text id="newprice" x="75" y="36" text-anchor="middle" font-size="16" font-weight="800" fill="var(--or)">$4.98</text></g>
+        </svg>
+      </div>
+
+      <div class="layer" data-from="7" data-to="8.6" id="Ldoor">
+        <svg viewBox="0 0 400 300">
+          <rect x="30" y="40" width="190" height="200" fill="var(--land)" stroke="var(--ink)" stroke-width="2"/>
+          <rect x="80" y="90" width="80" height="150" rx="4" fill="var(--or)" stroke="var(--ink)" stroke-width="2"/>
+          <circle cx="146" cy="168" r="4" fill="var(--ink)"/>
+          <rect x="60" y="240" width="130" height="12" fill="var(--mute)"/>
+          <text x="125" y="275" text-anchor="middle" font-size="12" fill="var(--mute)">delivered · day __</text>
+        </svg>
+        <div class="receipt" id="receipt" style="height:0">
+          <div><span>PHONE CASE</span><span>$4.98</span></div>
+          <div><span>supplier squeeze</span><span>$__</span></div>
+          <div><span>platform subsidy</span><span>$__</span></div>
+          <div><span>air freight CO₂</span><span>__kg</span></div>
+          <div><span>import duty</span><span>$__</span></div>
+          <div class="tot"><span>REAL COST</span><span>$__</span></div>
+        </div>
+      </div>
+
+      <div class="cubewrap"><div class="cube" id="cube"><div class="cubein" id="cubein">
+        <div class="cs c1" id="clabel">ORDER #1</div><div class="cs c2">THIS SIDE UP</div><div class="cs c3">FRAGILE</div><div class="cs c4">AIR MAIL</div><div class="cs c5"></div><div class="cs c6"></div>
+      </div></div></div>
+    </div>
+
+    <div class="rail" id="rail">
+      <div class="note"><span class="ph">Placeholder data</span><b>Temu bought Super Bowl ad spots</b><svg viewBox="0 0 200 80" id="n0"></svg><small>Source: news on Super Bowl ad buys, 2023–25</small></div>
+      <div class="note"><span class="ph">Placeholder data</span><b>Across 25 products, Temu was cheaper than Amazon by…</b><svg viewBox="0 0 200 70" id="n1"></svg><small>Source: my own price dataset (75+ rows)</small></div>
+      <div class="note"><span class="ph">Placeholder data</span><b>Temu U.S. app downloads per quarter</b><svg viewBox="0 0 200 80" id="n2"></svg><small>Source: Sensor Tower / Appfigures</small></div>
+      <div class="note"><span class="ph">Placeholder data</span><b>What it costs to make one case</b><svg viewBox="0 0 200 60" id="n3"></svg><small>Source: supplier interviews, news, Alibaba wholesale prices</small></div>
+      <div class="note"><span class="ph">Placeholder data</span><b>Where a $25 store price goes</b><svg viewBox="0 0 200 60" id="n4"></svg><small>Source: retail markup studies, PDD Holdings 20-F</small></div>
+      <div class="note"><span class="ph">Placeholder data</span><b>De minimis parcels entering the U.S. per year</b><svg viewBox="0 0 200 90" id="n5"></svg><small>Source: U.S. CBP trade statistics</small></div>
+      <div class="note"><span class="ph">Placeholder data</span><b>Same products, before vs after the rule ended</b><svg viewBox="0 0 200 100" id="n6"></svg><small>Source: re-checked prices from my dataset, Reuters</small></div>
+      <div class="note"><span class="ph">Placeholder data</span><b>Who pays the hidden cost</b><svg viewBox="0 0 200 80" id="n7"></svg><small>Source: supplier reports, analyst estimates, emissions data</small></div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><div><span class="k">1 · The feed</span><h2>You weren't even shopping</h2><p>You're scrolling at night. Spin the wheel. 90% off. Deal ends in 09:59. Then a phone case for <b>$4.98</b>, free shipping. Temu has spent <span class="blank">__</span> on ads to put this exact moment in front of you.</p></div></div>
+    <div class="step"><div><span class="k">2 · The price</span><h2>Too cheap to be real?</h2><p>The same case is <b>$14.99</b> on Amazon and <b>$24.99</b> at Target. Across 25 products I priced, Temu was on average <span class="blank">__%</span> cheaper.</p></div></div>
+    <div class="step"><div><span class="k">3 · The tap</span><h2>You tap Buy now</h2><p>Order placed. It took two seconds. Millions of Americans did the same thing this quarter. So where does your $4.98 actually go?</p></div></div>
+    <div class="step"><div><span class="k">4 · The factory</span><h2>Your case was made in Guangdong</h2><p>Your order lands at a factory in southern China, where the case costs about <span class="blank">$__</span> to make. Materials, molds and workers are all within a few miles.</p></div></div>
+    <div class="step"><div><span class="k">5 · The shortcut</span><h2>Nobody in the middle</h2><p>Normally an exporter, an importer, a wholesaler and a store each add a markup, until $1 becomes $25. Temu skips them. Factories ship straight to Temu, and Temu sets the price.</p></div></div>
+    <div class="step"><div><span class="k">6 · The flight</span><h2>Across the Pacific, tax-free</h2><p>Your case flies alone in a small parcel. Under the de minimis rule, packages under $800 paid no import tax. Yours was one of <span class="blank">__</span> billion parcels that year.</p></div></div>
+    <div class="step"><div><span class="k">7 · The gate</span><h2>Then the gate came down</h2><p>In 2025 the U.S. ended de minimis for packages from China. Parcels now owe duty, and the same case costs <span class="blank">$__</span>. Temu moved stock into U.S. warehouses to keep up.</p></div></div>
+    <div class="step"><div><span class="k">8 · The doorstep</span><h2>Cheap for whom?</h2><p>The case arrives. You paid $4.98, but the rest of the bill was split up: suppliers squeezed on price, a platform losing money to win you, and a plane full of tiny parcels.</p></div></div>
+  </div>
+</section>
+
+
+<script src="script.js"></script>
+</body>
+</html>
