@@ -1,0 +1,5 @@
+platform,shipping_mode,min_days,max_days,avg_days_in_my_dataset,source
+Temu,Cross-border air (from China),7,14,7.9,"Range: TODO add source. Average: prices.csv (43 items)"
+Temu,U.S. local warehouse (semi-managed),2,5,4.3,"Range: TODO add source. Average: prices.csv (17 items)"
+Amazon,Prime,1,2,1.5,"Range: TODO add source. Average: prices.csv (60 items)"
+Walmart,Standard,,,0.5,"Average: prices.csv (60 items)"

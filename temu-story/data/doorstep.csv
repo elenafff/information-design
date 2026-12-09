@@ -1,0 +1,6 @@
+metric,value_low,value_high,value_used,unit,note,source
+Air freight CO2 per tonne-km,500,500,500,g_co2_per_tonne_km,about,TODO
+Air vs sea freight CO2 per tonne-km,20,30,20,times,air emits this many times more,TODO
+CO2 for a 1 kg parcel flown from China,4.75,4.75,4.75,kg_co2,about,TODO
+Packaging waste vs store retail,4.8,4.8,4.8,times,single-parcel delivery,TODO
+U.S. return or refund rate (estimate),10,10,10,percent,at least,TODO

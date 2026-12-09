@@ -1,0 +1,25 @@
+scene,metric,period,value_low,value_high,value_used,unit,note,source
+1,Meta active ads (U.S.),2026-11-20,6100,29000,6100,ads,"Most use a ""Shop Now"" button",https://virlo.ai/brands/temu/ads (TODO confirm with Meta Ad Library)
+1,U.S. adults aware of Temu,2025,86,88,86,percent,,YouGov / Morning Consult - TODO add link
+1,Share of U.S. Google Shopping ad impressions,peak periods,20,20,20,percent,"""up to""",Tinuiti - TODO add link
+1,Discovery: word of mouth / friends and family,TODO,20,20,20,percent,approximate,TODO
+1,Discovery: online search,TODO,14,14,14,percent,approximate,TODO
+2,U.S. monthly active users,2023-01,13,13,13,millions,,TODO
+2,U.S. monthly active users,2024-01,51,51,51,millions,"up nearly 300% year over year, after Super Bowl ads",TODO
+2,U.S. monthly active users,2022,5.8,5.8,5.8,millions,,TODO
+2,U.S. monthly active users,2024-2025 peak,84,133.6,133.6,millions,,TODO
+2,Global annual downloads,2024,484.3,484.3,484.3,millions,,TODO
+2,Global annual downloads,2025,363,363,363,millions,,TODO
+2,Global cumulative downloads,late 2025,1200,1200,1200,millions,,TODO
+2,Global monthly active users,2025-08,530,530,530,millions,peak,TODO
+4,GMV,2022,0.29,0.29,0.29,usd_billions,,TODO
+4,GMV,2023,14,18,14,usd_billions,,TODO
+4,GMV,2024,53.7,70.8,53.7,usd_billions,,TODO
+4,GMV,2025,92.5,92.5,92.5,usd_billions,,TODO
+4,Orders,TODO year,412.3,412.3,412.3,millions,TODO the year is missing,TODO
+4,Orders,2025,2300,2300,2300,millions,,TODO
+4,Average order value,2025,36,38.9,36,usd,,TODO
+7,Share of de minimis parcels from China,before 2025,60,60,60,percent,approximate,TODO
+7,Temu parcels per day,before 2025,275000,275000,275000,parcels,,TODO
+7,Shein parcels per day,before 2025,350000,350000,350000,parcels,,TODO
+7,Temu + Shein share of all U.S. de minimis volume,before 2025,15,16,15,percent,,TODO

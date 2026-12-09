@@ -1,0 +1,5 @@
+year,estimate_type,value_low,value_high,value_used,currency,unit,note,source
+2023,Estimated operating loss,3,8,3,TODO currency?,billions,"subsidized shipping, $3B+ ad spend",TODO
+2024,Estimated loss,20,20,20,RMB,billions,about $2.8B USD,TODO
+2025,Pre-tax loss of PDD non-mainland China entities,6.12,6.12,6.12,RMB,billions,about $875.3M USD,PDD Holdings 20-F - TODO add link
+2026,Projected EBIT loss,7.7,7.7,7.7,RMB,billions,about $1.1B USD; profit expected 2027,Goldman Sachs - TODO add link

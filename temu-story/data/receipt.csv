@@ -1,0 +1,6 @@
+line_item,value,unit,how_to_calculate,status
+Your payment,1.89,usd,"Temu price of the phone case (prices.csv, ELEC-06)",From my dataset
+Import duty (shipped from China after 2025),0.38,usd,"$1.89 x 20% (10% fentanyl tariff + 10% reciprocal tariff on Chinese goods since Nov 10 2025, see tariff_timeline.csv)",Estimate. Some goods also owe Section 301 tariffs
+Air freight CO2,TODO,kg_co2,"Parcel weight (kg) x distance (~9,500 km) x 0.5 g CO2 per kg-km. Example: a 0.1 kg parcel = about 0.48 kg CO2",TODO find the phone case weight
+Supplier profit squeezed,8% -> 2%,percent,Normal factory margin vs margin on Temu (china_production.csv),Data ready
+Temu loss per order,TODO,usd,Temu estimated loss in a year / Temu orders in the same year,TODO need loss and orders for the same year

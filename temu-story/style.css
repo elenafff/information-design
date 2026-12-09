@@ -1,0 +1,2498 @@
+/* =========================================================
+   Why is this phone case only $1.89?
+   All styling lives in this file (no inline styles in HTML).
+
+   Layout: three zones that never overlap
+   left = narration steps | center = story stage | right = data panel
+   ========================================================= */
+
+/* ---------- Design tokens: change colors and sizes here ---------- */
+:root {
+  /* Print palette (mood board): flat inks on cream paper.
+     Rule: the world (sea, customs, U.S. city, factory) is blue;
+     everything that belongs to Temu (ads, the case, the box) is orange. */
+  --color-cobalt: #1f3fbf;
+  --color-ink: #14204a;
+  --color-orange: #fb6a10;
+  --color-yellow: #f2c230;
+  --color-peach: #f4b8a6;
+  --color-cream: #f4ecdf;
+
+  --color-bg: var(--color-cream);  /* cream paper */
+  --color-card: #fbf6ec;            /* a lighter sheet of paper */
+  --color-text: var(--color-ink);
+  --color-muted: #4a5785;           /* ink, printed lighter */
+  --color-faded: #a9aec4;           /* steps that are not active */
+  --color-line: #d9cdb8;            /* thin lines on the paper */
+  --color-accent: var(--color-orange);
+  --color-accent-light: var(--color-peach);
+
+  /* No frames, no cards: everything sits on the same cream paper.
+     (These used to draw ink borders and hard offset shadows on every
+     card; they are kept, switched off, so the old rules still work.) */
+  --print-border: 0 solid transparent;
+  --print-shadow: none;
+  --print-shadow-small: none;
+  --print-radius: 0;
+
+  /* Natural brown cardboard (the box, the parcels on the map, the waste pile) */
+  --color-cardboard: #c8935a;
+  --color-cardboard-dark: #8c5f34;
+  --color-go: var(--color-cobalt);  /* "$0 duty" stamp, open gate */
+  --color-stop: var(--color-ink);   /* "De minimis ended" stamp, the duty */
+
+  /* Chart colors: one fixed color per store, the same in every chart.
+     Checked for colorblind readers and contrast (dataviz palette validator). */
+  --color-temu: #e06a0e;
+  --color-temu-light: #f4b8a6; /* older bars, when new data is added */
+  --color-amazon: #1f3fbf;
+  --color-walmart: #008a17;
+  --color-marketing: #6a4ce2;  /* PDD marketing spend line (Scene 1); checked with the validator */
+  --color-dot: #a9aec4;        /* products that are not highlighted */
+  --color-grid: #d9cdb8;       /* light grid and axis lines */
+
+  --font-heading: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-poster: 'Big Shoulders Display', 'Bricolage Grotesque', sans-serif; /* condensed poster type */
+
+  /* Riso mask: mostly solid, with small speckles where the paper shows
+     through, like ink that did not print evenly. Used with mask-image. */
+  --riso-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 0 0 0 5.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
+  --font-body: 'Work Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Basics ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+/* Grain: a fine noise texture over the whole page, like ink on paper.
+   The noise is an SVG filter (feTurbulence) used as a background image.
+   pointer-events: none lets clicks pass through to the page. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.13 0 0 0 0 0.29 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+/* ---------- Intro (title screen) ---------- */
+.intro {
+  min-height: 92vh;
+  display: grid;
+  place-content: center;
+  gap: 1rem;
+  padding: 2.5rem 5vw;
+  text-align: center;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+}
+
+.intro h1 em {
+  font-style: normal;
+  color: var(--color-accent);
+  /* a yellow marker stripe under the price, like an overprint */
+  background: linear-gradient(transparent 62%, var(--color-yellow) 62% 92%, transparent 92%);
+}
+
+.subtitle {
+  max-width: 34em;
+  margin: 0 auto;
+  font-size: 1.15rem;
+  color: var(--color-muted);
+}
+
+.scroll-hint {
+  margin: 1.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+/* =========================================================
+   The story: one canvas the size of the screen
+   ---------------------------------------------------------
+   .story-visuals stays on screen (sticky) while you scroll. On it, the
+   stage (3D objects, pictures) and the data panel are placed freely.
+   The text steps are invisible scroll distance: each step's text shows
+   up in place (.step-text, fixed) while that step is active.
+   Each step names a composition (data-layout on .story, set by
+   script.js from the story map); the composition decides where the
+   stage, the panel and the text are. See "Compositions" below.
+   ========================================================= */
+.story {
+  display: grid;
+  grid-template-columns: 100%;
+}
+
+/* The steps: only scroll distance. Their text is fixed on the canvas. */
+.story-text {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+  padding-top: 50vh;    /* the first step starts once the canvas fills the screen */
+  padding-bottom: 50vh; /* room for the last step to reach the middle */
+  pointer-events: none;
+}
+
+/* The current scene's number and title, above the text */
+.scene-header {
+  position: fixed;
+  left: var(--text-l);
+  top: 7vh;
+  width: var(--text-w);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 -0.5rem;
+  transition: opacity 0.4s ease, translate 0.4s ease, visibility 0s linear 0.4s, left 0.8s ease;
+}
+
+.story.is-in-view .scene.is-current .scene-header {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition: opacity 0.5s ease, translate 0.5s ease, visibility 0s, left 0.8s ease;
+}
+
+.scene-header h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+}
+
+/* Each step is a stretch of scrolling; while it crosses the middle of
+   the screen it is the active one */
+.step {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* The 4Ps step is long: you scroll through it while the flywheel builds */
+.step--flywheel {
+  min-height: 420vh;
+}
+
+/* A step's text: fixed on the canvas, where its composition puts it
+   (--text-l, --text-w, see "Compositions"). Only the active step's text
+   is visible; it rises into place when the step starts. */
+.step-text {
+  position: fixed;
+  left: var(--text-l);
+  top: calc(50% + 4rem);   /* a little below the middle: the scene title sits above */
+  width: var(--text-w);
+  max-height: calc(100vh - 12rem);
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 calc(-50% + 1.5rem);
+  transition: opacity 0.3s ease, translate 0.5s ease, visibility 0s linear 0.3s;
+}
+
+.story.is-in-view .step.is-active .step-text {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 -50%;
+  transition: opacity 0.55s ease 0.2s, translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s, visibility 0s;
+}
+
+.step-text > p,
+.step-text > h3 {
+  margin: 0;
+}
+
+.step-text > * + * {
+  margin-top: 0.7rem;
+}
+
+/* A short orange rule over the text, like a mark on a page */
+.step-text > :first-child::before {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 0.25rem;
+  margin-bottom: 1rem;
+  background: var(--color-orange);
+  border-radius: 99px;
+}
+
+.step-text p {
+  font-size: clamp(1.05rem, 0.55rem + 0.75vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--color-text);
+  text-wrap: pretty;
+}
+
+.step-text h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 0.7rem + 1vw, 1.8rem);
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+.step-text .ending-line {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 0.8rem + 1.6vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: var(--color-ink);
+}
+
+/* ---------- CENTER + RIGHT: sticky visuals ---------- */
+.story-visuals {
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 100vh;
+  align-self: start;
+  overflow: hidden;
+}
+
+/* ---------- CENTER: the story stage ---------- */
+.story-stage {
+  position: absolute;     /* placed by the composition (see "Compositions") */
+  container-type: size;   /* lets .art-spot measure the stage (cqw, cqh units) */
+  background: transparent;   /* the stage is part of the page, not a box on it */
+  overflow: hidden;
+}
+
+#stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Price tags next to the phone (Scene 3) */
+.price-tag {
+  position: absolute;
+  display: grid;
+  min-width: 7.5rem;
+  padding: 0.5rem 0.8rem;
+  background: var(--color-card);
+  border: var(--print-border);
+  border-radius: var(--print-radius);
+  box-shadow: var(--print-shadow-small);
+  line-height: 1.25;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.price-tag--amazon {
+  left: 1.5%;
+  top: 26%;
+  border-color: var(--color-amazon);
+  transform: translateX(-30px);
+}
+
+.price-tag--walmart {
+  right: 1.5%;
+  top: 52%;
+  border-color: var(--color-walmart);
+  transform: translateX(30px);
+}
+
+.price-tag.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.price-tag.is-dim {
+  opacity: 0.35;
+  transform: none;
+}
+
+.price-tag-store {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.price-tag-value {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+}
+
+.price-tag--amazon .price-tag-value { color: var(--color-amazon); }
+.price-tag--walmart .price-tag-value { color: var(--color-walmart); }
+
+.price-tag-note {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+/* Strategy labels around the phone (Scene 2, step 4) */
+.strategy-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chip {
+  position: absolute;
+  padding: 0.35rem 0.8rem;
+  background: var(--color-accent);
+  color: var(--color-card);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: var(--print-border);
+  border-radius: 99px;
+  box-shadow: var(--print-shadow-small);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Each chip sits next to the part of the phone it describes */
+.chip--promotion { right: 8%; top: 14%; }  /* the "users" banner */
+.chip--product   { left: 8%;  top: 30%; }  /* the product picture */
+.chip--price     { right: 8%; top: 50%; }  /* the price */
+.chip--place     { left: 8%;  top: 66%; }  /* the delivery line */
+
+.strategy-chips.is-visible .chip {
+  opacity: 1;
+  transform: none;
+}
+
+.strategy-chips.is-visible .chip--product { transition-delay: 0.1s; }
+.strategy-chips.is-visible .chip--price { transition-delay: 0.2s; }
+.strategy-chips.is-visible .chip--place { transition-delay: 0.3s; }
+
+/* ---------- Supply chain diagram (Scene 5) ---------- */
+/* Two lanes side by side. Both lists stretch from top to bottom,
+   so "Factory" and "You" line up across the two lanes. */
+.supply-chain {
+  position: absolute;
+  inset: 6% 5%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.supply-chain.is-visible {
+  opacity: 1;
+}
+
+.chain-lane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.chain-lane-title {
+  margin: 0 0 0.75rem;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.chain-steps {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The dashed line that connects the nodes, behind them */
+.chain-steps::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 1rem;
+  bottom: 1rem;
+  border-left: 2px dashed var(--color-ink);
+}
+
+.chain-node {
+  position: relative;            /* sits on top of the dashed line */
+  border-radius: 6px;
+  padding: 0.55rem 0.5rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  background: var(--color-card);
+  border: var(--print-border);
+  border-radius: var(--print-radius);
+  box-shadow: var(--print-shadow-small);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.chain-markup,
+.chain-note,
+.chain-price {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.chain-markup {
+  color: #9a3a00;
+}
+
+.chain-note {
+  font-weight: 500;
+}
+
+.chain-price {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-accent);
+}
+
+.chain-node--temu {
+  background: var(--color-accent);
+  color: var(--color-card);
+}
+
+/* Step 1: the usual chain builds from the factory down to you */
+.supply-chain.is-visible .chain-lane--usual .chain-node {
+  opacity: 1;
+  transform: none;
+}
+
+.supply-chain.is-visible .chain-lane--usual .chain-node:nth-child(2) { transition-delay: 0.15s; }
+.supply-chain.is-visible .chain-lane--usual .chain-node:nth-child(3) { transition-delay: 0.3s; }
+.supply-chain.is-visible .chain-lane--usual .chain-node:nth-child(4) { transition-delay: 0.45s; }
+.supply-chain.is-visible .chain-lane--usual .chain-node:nth-child(5) { transition-delay: 0.6s; }
+.supply-chain.is-visible .chain-lane--usual .chain-node:nth-child(6) { transition-delay: 0.75s; }
+
+/* Step 2: the middlemen fade and get crossed out... */
+.supply-chain.show-temu .chain-lane--usual .chain-node--middle {
+  opacity: 0.25;
+  transform: translateX(-8px) rotate(-4deg);
+  text-decoration: line-through;
+  transition-delay: 0s;
+}
+
+/* ...and the Temu way appears next to it */
+.supply-chain.show-temu .chain-lane--temu .chain-node {
+  opacity: 1;
+  transform: none;
+}
+
+.supply-chain.show-temu .chain-lane--temu .chain-node:nth-child(1) { transition-delay: 0.5s; }
+.supply-chain.show-temu .chain-lane--temu .chain-node:nth-child(2) { transition-delay: 0.7s; }
+.supply-chain.show-temu .chain-lane--temu .chain-node:nth-child(3) { transition-delay: 0.9s; }
+
+.chain-lane--temu .chain-lane-title {
+  color: var(--color-accent);
+  opacity: 0;
+  transition: opacity 0.4s ease 0.4s;
+}
+
+.supply-chain.show-temu .chain-lane--temu .chain-lane-title {
+  opacity: 1;
+}
+
+/* ---------- Factory (Scene 6) ---------- */
+/* The picture: images/scenes/factory.jpg (1536 x 1024). It sits behind the
+   3D canvas, so the box stands in front of it. The belt (.conveyor) runs
+   along the dark band at the foot of the building; script.js reads where
+   it is to stand the box on it and to run the 3D phone cases along it. */
+.factory {
+  --art-ratio: 1.5;     /* 1536 / 1024 */
+  --art-x: 0.7;         /* on a tall stage: the sawtooth roofs and the chimney */
+  --art-y: 0.75;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.factory.is-visible {
+  opacity: 1;
+}
+
+.factory-label {
+  position: absolute;
+  top: 6%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-poster);
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-cobalt);
+}
+
+/* Smoke from the chimney: three cream puffs that rise, grow and fade */
+.chimney-smoke {
+  --fx: 0.775;
+  --fy: 0.35;
+}
+
+.smoke-puff {
+  position: absolute;
+  left: -1.1rem;
+  bottom: 0;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--color-cream);
+  opacity: 0;
+  animation: smoke-rise 6s ease-out infinite;
+}
+
+.smoke-puff:nth-child(2) { animation-delay: -2s; }
+.smoke-puff:nth-child(3) { animation-delay: -4s; }
+
+@keyframes smoke-rise {
+  0%   { opacity: 0;   transform: translate(0, 0) scale(0.4); }
+  15%  { opacity: 0.9; }
+  100% { opacity: 0;   transform: translate(2.5rem, -6rem) scale(1.6); }
+}
+
+/* The belt: on the dark band under the building, its stripes move
+   so the belt seems to run (left to right, like the 3D phone cases) */
+.conveyor {
+  --fx: 0;
+  --fy: 0.768;
+  left: 0;
+  right: 0;
+}
+
+.conveyor-belt {
+  height: calc(0.032 * var(--art-h));
+  background: repeating-linear-gradient(90deg, #0e2b8c 0 18px, #1f3fbf 18px 36px);
+  animation: belt-run 1.2s linear infinite;
+}
+
+@keyframes belt-run {
+  to { background-position: 36px 0; }
+}
+
+/* ---------- Map and flight (Scene 7) ---------- */
+/* Behind the 3D canvas, like the factory: the box flies in front of the map */
+.flight-map {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.flight-map.is-visible {
+  opacity: 1;
+}
+
+/* The picture keeps its own shape (3 : 2): the plate is as large as fits
+   in the stage, centered, never stretched or cropped */
+.flight-map-plate {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100cqw - 8cqh, (92cqh) * 1.5);
+  aspect-ratio: 1536 / 1024;
+  translate: -50% -50%;
+}
+
+.flight-map-art,
+.flight-map-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.flight-map-svg {
+  overflow: visible;
+}
+
+.map-label--sea {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: #7d8fd6;
+}
+
+.flight-path {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 6;
+  stroke-dasharray: 18 18;
+  stroke-linecap: round;
+}
+
+.map-city {
+  fill: var(--color-accent);
+  stroke: var(--color-cream);
+  stroke-width: 5;
+}
+
+/* The other parcels: small cardboard squares, shown from step 2 */
+.map-parcel {
+  fill: var(--color-cardboard);
+  stroke: var(--color-ink);
+  stroke-width: 3;
+}
+
+.map-parcels {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.flight-map.show-parcels .map-parcels {
+  opacity: 1;
+}
+
+/* ---------- Scene pictures (Scenes 8 and 9) ---------- */
+/* A drawn picture fills the stage ("cover": it is cropped, never stretched).
+   Each scene says which part of the picture to keep in view:
+   --art-x and --art-y go from 0 (left / top) to 1 (right / bottom),
+   and --art-ratio is the picture's width / height in pixels. */
+.scene-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: calc(var(--art-x) * 100%) calc(var(--art-y) * 100%);
+}
+
+/* A mark placed on a spot IN THE PICTURE (--fx, --fy: 0 to 1 across the
+   picture), so it stays on the same step or road when the stage changes
+   shape and the picture is cropped differently.
+   --art-w / --art-h: how big the picture is drawn (it covers the stage). */
+.art-spot {
+  --art-w: max(100cqw, 100cqh * var(--art-ratio));
+  --art-h: max(100cqh, 100cqw / var(--art-ratio));
+  position: absolute;
+  left: calc((100cqw - var(--art-w)) * var(--art-x) + var(--fx) * var(--art-w));
+  top: calc((100cqh - var(--art-h)) * var(--art-y) + var(--fy) * var(--art-h));
+}
+
+/* ---------- Customs (Scene 8) ---------- */
+/* The picture: images/scenes/us-customs.jpg (1672 x 941). On a tall stage
+   it keeps the entrance, the sun and the flag in view. */
+.customs {
+  --art-ratio: 1.777;   /* 1672 / 941 */
+  --art-x: 0.84;
+  --art-y: 0.8;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.customs.is-visible {
+  opacity: 1;
+}
+
+/* The box waits on the far lane, in front of the entrance */
+.customs-spot {
+  --fx: 0.6;
+  --fy: 0.745;
+}
+
+/* The barrier's post stands on the far curb, right of the entrance */
+.barrier-spot {
+  --fx: 0.78;
+  --fy: 0.715;
+}
+
+/* Stamps, the price tag and the route cards sit above the 3D canvas
+   (the customs layer itself is behind it, like the factory) */
+.stamp,
+.customs-tag,
+.routes {
+  z-index: 2;
+}
+
+/* Stamps: they slam down onto the box (just above .customs-spot) */
+.stamp {
+  --fx: 0.6;
+  --fy: 0.56;
+  margin: 0;
+  max-width: 11rem;
+  padding: 0.3rem 0.6rem;
+  text-align: center;
+  font-family: var(--font-poster);
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border: 3px solid currentColor;
+  background: var(--color-cream);   /* readable on top of the busy picture */
+  /* uneven ink, like a real rubber stamp */
+  -webkit-mask-image: var(--riso-mask);
+  mask-image: var(--riso-mask);
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(-8deg) scale(1.8);
+  transition: opacity 0.2s ease, transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.stamp--free {
+  color: var(--color-go);
+}
+
+.stamp--ended {
+  color: #a53e2d;
+}
+
+.customs.stamp-free .stamp--free,
+.customs.stamp-ended .stamp--ended {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(-8deg) scale(1);
+  transition-delay: 0.5s;
+}
+
+/* The price reads like lettering painted on the road (the dark near lane) */
+.customs-tag {
+  --fx: 0.57;
+  --fy: 0.9;
+  margin: 0;
+  padding: 0 0.5rem 0.15rem 0;
+  border-bottom: 1px solid #f2ae49;
+  white-space: nowrap;
+  font-family: var(--font-poster);
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--color-cream);
+}
+
+.customs-tag-duty {
+  display: inline-block;
+  margin-left: 0.3em;
+  max-width: 0;
+  overflow: hidden;
+  vertical-align: bottom;
+  color: #f9cf86;
+  transition: max-width 0.6s ease;
+}
+
+.customs.tag-duty .customs-tag-duty {
+  max-width: 6em;
+}
+
+/* Two ways to ship (step 4) */
+.routes {
+  position: absolute;
+  top: 4%;
+  left: 4%;
+  right: 4%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.customs.show-routes .routes {
+  opacity: 1;
+  transform: none;
+}
+
+.route-card {
+  padding: 0.45rem 0;
+  border-block: 1px solid #365a9d;
+  color: var(--color-ink);
+}
+
+.route-card--new {
+  border-color: #a53e2d;
+}
+
+.route-title {
+  font-family: var(--font-poster);
+  font-size: 1.3rem;
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.route-text {
+  font-size: 0.8rem;
+}
+
+.route-days {
+  margin-top: 0.25rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* ---------- Front door (Scene 9) ---------- */
+/* Behind the 3D canvas; the box lands on the top step (#door-spot).
+   Classes set by script.js: .show-waste, .show-refund */
+.doorstep {
+  --art-ratio: 0.75;    /* images/scenes/front-door.jpg: 1086 / 1448 */
+  --art-x: 0.5;         /* the stage has the picture's shape in Scene 9 */
+  --art-y: 0.5;         /* (see .story.is-portrait), so nothing is cut off */
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.doorstep.is-visible {
+  opacity: 1;
+}
+
+/* The box lands on the top step, in front of the door */
+.door-spot {
+  --fx: 0.74;
+  --fy: 0.8;
+}
+
+/* Flattened packaging piling up next to the door (step 2) */
+/* It stands on the bottom step, at the left of the picture
+   (translate -100%: the mark is its bottom edge, it grows upward) */
+.waste-pile {
+  --fx: 0.08;
+  --fy: 0.93;
+  z-index: 2;
+  transform: translateY(-100%);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.waste-item {
+  height: 0.7rem;
+  margin-top: 2px;
+  border-radius: 3px;
+  opacity: 0;
+  transform: translateY(-30px) rotate(-6deg);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.waste-item--box {
+  width: 5.5rem;
+  background: var(--color-cardboard);
+  border-bottom: 4px solid var(--color-cardboard-dark);  /* its shaded edge */
+}
+
+.waste-item--bag {
+  width: 4.5rem;
+  margin-left: 0.4rem;
+  background: var(--color-cream);
+  border-bottom: 4px solid #c9c4d9;
+}
+
+.waste-item:nth-child(2) { transform: translateY(-30px) rotate(5deg); }
+.waste-item:nth-child(4) { transform: translateY(-30px) rotate(4deg); }
+
+.doorstep.show-waste .waste-item {
+  opacity: 1;
+  transform: rotate(-2deg);
+}
+
+.doorstep.show-waste .waste-item:nth-child(2) { transform: rotate(3deg); transition-delay: 0.15s; }
+.doorstep.show-waste .waste-item:nth-child(3) { transition-delay: 0.3s; }
+.doorstep.show-waste .waste-item:nth-child(4) { transform: rotate(2deg); transition-delay: 0.45s; }
+.doorstep.show-waste .waste-item:nth-child(5) { transition-delay: 0.6s; }
+
+/* "Refund issued" notification (step 3) */
+.refund-note {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  z-index: 2;
+  width: min(80%, 17rem);
+  padding: 0.6rem 0.8rem;
+  color: var(--color-ink);
+  background: var(--color-cream);
+  border-radius: 14px;
+  /* a flat, see-through blue shadow, like the shadows in the picture */
+  box-shadow: 8px 10px 0 rgba(31, 63, 191, 0.35);
+  opacity: 0;
+  transform: translate(-50%, -20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.doorstep.show-refund .refund-note {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.refund-note p {
+  margin: 0;
+}
+
+.refund-app {
+  font-size: 0.7rem;
+  color: var(--color-muted);
+}
+
+.refund-title {
+  font-weight: 800;
+}
+
+.refund-text {
+  font-size: 0.85rem;
+}
+
+/* ---------- Receipt (Scene 10) ---------- */
+/* The box waits at .receipt-spot (top); the paper prints out under it.
+   Lines get .is-printed one by one; .show-total shows the last line. */
+.receipt {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.receipt.is-visible {
+  opacity: 1;
+}
+
+.receipt-spot {
+  position: absolute;
+  left: 50%;
+  top: 14%;
+}
+
+.receipt-paper {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  width: min(80%, 20rem);
+  padding: 0.9rem 1rem 1.2rem;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--color-text);
+  background: var(--color-card);
+  transform: translateX(-50%);
+  /* A torn, zig-zag bottom edge */
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 95% 100%, 90% calc(100% - 8px), 85% 100%, 80% calc(100% - 8px), 75% 100%, 70% calc(100% - 8px), 65% 100%, 60% calc(100% - 8px), 55% 100%, 50% calc(100% - 8px), 45% 100%, 40% calc(100% - 8px), 35% 100%, 30% calc(100% - 8px), 25% 100%, 20% calc(100% - 8px), 15% 100%, 10% calc(100% - 8px), 5% 100%, 0 calc(100% - 8px));
+}
+
+.receipt-paper p {
+  margin: 0;
+}
+
+.receipt-title {
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.receipt-order {
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.4rem !important;
+  text-align: center;
+  color: var(--color-muted);
+  border-bottom: 1px dashed var(--color-line);
+}
+
+.receipt-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One line: name ..... value. Hidden until it prints. */
+.receipt-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.35s ease, opacity 0.35s ease, padding 0.35s ease;
+}
+
+.receipt-line.is-printed {
+  max-height: 3.5rem;
+  padding: 0.2rem 0;
+  opacity: 1;
+}
+
+.receipt-line-name {
+  flex: 1;
+}
+
+.receipt-line-value {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* A value that is still TODO in receipt.csv */
+.receipt-line-value.is-todo {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-muted);
+}
+
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-weight: 700;
+  font-size: 1rem;
+  border-top: 2px solid var(--color-text);
+  transition: max-height 0.4s ease, opacity 0.4s ease, padding 0.4s ease, margin 0.4s ease;
+}
+
+.receipt-total-value {
+  color: var(--color-stop);
+}
+
+.receipt-footnote {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  transition: max-height 0.4s ease, opacity 0.4s ease;
+}
+
+.receipt.show-total .receipt-total {
+  max-height: 3rem;
+  margin-top: 0.4rem !important;
+  padding-top: 0.4rem;
+  opacity: 1;
+}
+
+.receipt.show-total .receipt-footnote {
+  max-height: 3rem;
+  opacity: 1;
+}
+
+/* Shown on the stage for scenes that are not built yet */
+.stage-note {
+  position: absolute;
+  inset: auto 0 1.5rem;
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.stage-note.is-visible {
+  opacity: 1;
+}
+
+/* ---------- RIGHT: the data panel ---------- */
+.data-panel {
+  min-width: 0;
+}
+
+.panel-figure {
+  margin: 0;
+  padding: 0;
+}
+
+/* The chart's title: a heading on the paper with a thin orange rule */
+.panel-figure figcaption::before {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 2px;
+  margin-bottom: 0.6rem;
+  background: var(--color-orange);
+}
+
+.panel-figure figcaption {
+  margin-bottom: 0.5rem;
+}
+
+.chart-title {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Sources are not shown beside the charts: they will be listed together in
+   a References section at the end. script.js still fills this in from the
+   CSV "source" columns, so the information stays with each chart. */
+.chart-source {
+  display: none;
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--color-muted);
+}
+
+.chart {
+  position: relative;          /* the views and the tooltip are placed inside it */
+  flex: 1;                     /* fills the panel's box below the title */
+  min-height: 0;
+}
+
+/* Every view (each D3 chart, the strategy list, the placeholder)
+   fills the same box. Only one is visible at a time. */
+.chart svg,
+.panel-view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.chart svg {
+  display: block;
+  overflow: visible;
+}
+
+.panel-view {
+  margin: 0;
+  opacity: 0;
+  translate: 0 0.75rem;   /* each view rises a little as it comes in */
+  transition: opacity 0.4s ease, translate 0.5s ease;
+  pointer-events: none;
+}
+
+.panel-view.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ---------- The 4Ps flywheel (Scene 2, step 4) ---------- */
+/* After my own diagram: one ring, four circles on it, labels beside them.
+   .flywheel is the square around the ring; the labels reach out to the
+   left and right of it, so the panel is about 1.5 times as wide.
+   Sizes inside use cqi: a percent of the square's width.
+   It builds as you scroll: script.js sets --reveal (0 to 1) on each P
+   and --draw (0 to 1) on each link of the ring. */
+.panel-strategy {
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+.flywheel {
+  /* one color pair per P: a light fill and a dark ink */
+  --promotion-fill: #d3dbf5; --promotion-ink: #1f3fbf;
+  --price-fill: #f8e3a4;     --price-ink: #7a5c00;
+  --product-fill: #f9d3c8;   --product-ink: #a53e2d;
+  --place-fill: #fdd0b0;     --place-ink: #b54a0a;
+  position: relative;
+  width: min(100cqw / 1.42, 100cqh);
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+.flywheel-step--promotion { --wheel-fill: var(--promotion-fill); --wheel-ink: var(--promotion-ink); }
+.flywheel-step--price     { --wheel-fill: var(--price-fill);     --wheel-ink: var(--price-ink); }
+.flywheel-step--product   { --wheel-fill: var(--product-fill);   --wheel-ink: var(--product-ink); }
+.flywheel-step--place     { --wheel-fill: var(--place-fill);     --wheel-ink: var(--place-ink); }
+
+/* ----- The ring ----- */
+.flywheel .flywheel-ring {   /* ".flywheel" first: beats the ".chart svg" rule */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Each link runs from one P to the next: the first half in the color of
+   the P it leaves ("out"), an arrowhead, then the second half in the color
+   of the P it reaches ("in"). Each half is one dash (pathLength="1"),
+   drawn in turn while --draw goes from 0 to 1. */
+.flywheel-band {
+  fill: none;
+  stroke-width: 8.5;
+  stroke-dasharray: 1;
+}
+
+.flywheel-band--out {
+  stroke-dashoffset: calc(1 - clamp(0, var(--draw, 0) * 2.2, 1));
+}
+
+.flywheel-band--in {
+  stroke-dashoffset: calc(1 - clamp(0, var(--draw, 0) * 2.2 - 1.2, 1));
+}
+
+.flywheel-head {
+  opacity: clamp(0, (var(--draw, 0) - 0.4) * 8, 1);
+}
+
+.flywheel-link--promotion .flywheel-band--out, .flywheel-link--promotion .flywheel-head { stroke: var(--promotion-fill); fill: var(--promotion-fill); }
+.flywheel-link--price     .flywheel-band--out, .flywheel-link--price     .flywheel-head { stroke: var(--price-fill);     fill: var(--price-fill); }
+.flywheel-link--product   .flywheel-band--out, .flywheel-link--product   .flywheel-head { stroke: var(--product-fill);   fill: var(--product-fill); }
+.flywheel-link--place     .flywheel-band--out, .flywheel-link--place     .flywheel-head { stroke: var(--place-fill);     fill: var(--place-fill); }
+.flywheel-link--promotion .flywheel-band--in { stroke: var(--price-fill); }
+.flywheel-link--price     .flywheel-band--in { stroke: var(--product-fill); }
+.flywheel-link--product   .flywheel-band--in { stroke: var(--place-fill); }
+.flywheel-link--place     .flywheel-band--in { stroke: var(--promotion-fill); }
+.flywheel-head { stroke: none; }
+
+/* ----- Temu in the middle ----- */
+.flywheel-hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 27%;
+  aspect-ratio: 1;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6cqi;
+  text-align: center;
+  color: var(--color-cream);
+  /* lit from the top left, like the 3D scene; a soft shadow under it */
+  background: radial-gradient(circle at 35% 30%, #3a5ad6, var(--color-cobalt) 65%);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 -1.2cqi 0 rgba(10, 20, 80, 0.25),
+    0 1.6cqi 2.4cqi -1cqi rgba(31, 35, 80, 0.45);
+  translate: -50% -50%;
+}
+
+.flywheel-hub-brand {
+  font-family: var(--font-poster);
+  font-size: 7cqi;
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.flywheel-hub-label {
+  max-width: 80%;
+  font-size: 2.1cqi;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ----- The four Ps ----- */
+.flywheel-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each P is a spot on the ring (the corners of a square, 50% +/- 25.5%).
+   Its disc sits on the ring; its label sits outside, beside it. */
+.flywheel-step {
+  position: absolute;
+  width: 26%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+
+.flywheel-step--promotion { left: 24.54%; top: 24.54%; }
+.flywheel-step--price     { left: 75.46%; top: 24.54%; }
+.flywheel-step--product   { left: 75.46%; top: 75.46%; }
+.flywheel-step--place     { left: 24.54%; top: 75.46%; }
+
+/* The disc: a light fill lit from the top left, a darker rim at the
+   bottom, a soft shadow that falls on the ring, and riso grain on top.
+   It grows in from 60% while --reveal goes from 0 to 1. */
+.flywheel-disc {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  color: var(--wheel-ink);
+  background: radial-gradient(circle at 34% 28%, color-mix(in srgb, var(--wheel-fill) 45%, #fff), var(--wheel-fill) 62%);
+  border-radius: 50%;
+  box-shadow:
+    inset 0 -1.2cqi 0 color-mix(in srgb, var(--wheel-ink) 14%, transparent),
+    0 1.8cqi 2.6cqi -1.2cqi color-mix(in srgb, var(--wheel-ink) 55%, transparent);
+  opacity: var(--reveal, 0);
+  scale: calc(0.6 + 0.4 * var(--reveal, 0));
+}
+
+.flywheel-disc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--wheel-ink);
+  opacity: 0.1;
+  -webkit-mask-image: var(--riso-mask);
+  mask-image: var(--riso-mask);
+  -webkit-mask-size: 140px;
+  mask-size: 140px;
+}
+
+.flywheel .flywheel-icon {   /* ".flywheel" first: beats the ".chart svg" rule */
+  position: static;
+  width: 44%;
+  height: 44%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The label: name and note, beside the disc on the outer side.
+   It slides out from the disc as it appears. */
+.flywheel-text {
+  position: absolute;
+  top: 50%;
+  width: 31cqi;
+  transform: translateY(-50%);
+  opacity: var(--reveal, 0);
+}
+
+.flywheel-step--promotion .flywheel-text,
+.flywheel-step--place .flywheel-text {
+  right: calc(100% + 2.5cqi);
+  text-align: right;
+  translate: calc((1 - var(--reveal, 0)) * 4cqi) 0;
+}
+
+.flywheel-step--price .flywheel-text,
+.flywheel-step--product .flywheel-text {
+  left: calc(100% + 2.5cqi);
+  translate: calc((var(--reveal, 0) - 1) * 4cqi) 0;
+}
+
+.flywheel-name {
+  margin: 0 0 1.2cqi;
+  font-family: var(--font-poster);
+  font-size: 7cqi;
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--wheel-ink);
+}
+
+.flywheel-note {
+  margin: 0;
+  font-size: clamp(0.75rem, 3.6cqi, 1rem);
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+.panel-stat {
+  display: grid;
+  align-content: center;
+  gap: 0.5rem;
+  padding: 0 0.5rem;
+}
+
+.panel-stat p {
+  margin: 0;
+}
+
+.stat-value {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 1;
+  color: var(--color-temu);
+}
+
+.stat-label {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.stat-note {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+/* Meter for percentages: the orange part is the share of the whole */
+.stat-meter {
+  height: 14px;
+  border-radius: 7px;
+  background: var(--color-grid);
+  overflow: hidden;
+}
+
+.stat-meter-fill {
+  display: block;
+  height: 100%;
+  width: 0;                      /* script.js sets the width, e.g. 86% */
+  background: var(--color-temu);
+  border-radius: 7px;
+  transition: width 0.9s ease 0.2s;
+}
+
+.panel-stat.no-meter .stat-meter {
+  display: none;
+}
+
+/* Lists in the panel (Scene 10): how each receipt line is calculated, and who paid */
+.panel-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 0 0.25rem;
+  list-style: none;
+  overflow: hidden;
+}
+
+.panel-list li {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.panel-list li.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.list-name {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.list-detail {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+/* A line that is still TODO in receipt.csv */
+.list-status {
+  display: inline-block;
+  margin-top: 0.15rem;
+  padding: 0 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  border: 1px dashed var(--color-line);
+  border-radius: 4px;
+}
+
+.panel-payers .list-name {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-accent);
+}
+
+/* What is de minimis? (Scene 8a) */
+.panel-explainer {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  padding: 0 0.5rem;
+}
+
+.explainer-term {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 800;
+  color: var(--color-accent);
+}
+
+.explainer-text {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.explainer-math {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0.5rem 0 0;
+  padding-top: 1rem;
+  border-top: 2px solid var(--color-line);
+}
+
+.explainer-math dt {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.explainer-math dd {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.explainer-zero {
+  color: var(--color-go);
+}
+
+/* Tariff timeline (Scene 8b): a vertical line with one dot per event */
+.panel-timeline {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0 0 0 1.4rem;
+  list-style: none;
+  overflow: hidden;
+}
+
+.panel-timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.45rem;
+  top: 8%;
+  bottom: 8%;
+  border-left: 2px solid var(--color-line);
+}
+
+.timeline-event {
+  position: relative;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.timeline-event.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.timeline-event::before {
+  content: '';
+  position: absolute;
+  left: -1.2rem;
+  top: 0.3rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--color-card);
+  border: 2px solid var(--color-muted);
+}
+
+.timeline-event.is-key::before {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.timeline-date {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+.timeline-name {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.timeline-event.is-key .timeline-name {
+  font-weight: 800;
+}
+
+.timeline-detail {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+.panel-placeholder {
+  display: grid;
+  place-content: center;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  border: 2px dashed var(--color-line);
+  border-radius: 10px;
+}
+
+/* ---------- Chart parts (drawn by D3 in script.js) ---------- */
+.chart text {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  fill: var(--color-text);
+}
+
+.chart .axis path,
+.chart .axis line {
+  stroke: var(--color-grid);
+}
+
+.chart .axis text {
+  fill: var(--color-muted);
+}
+
+.chart .bar-temu,
+.chart .dot.is-highlight { fill: var(--color-temu); }
+.chart .bar-amazon { fill: var(--color-amazon); }
+.chart .bar-walmart { fill: var(--color-walmart); }
+.chart .bar-older { fill: var(--color-temu-light); }
+
+/* Lines (Scene 1, step 5) */
+.chart .line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart .line-revenue { stroke: var(--color-temu); }
+.chart .line-marketing { stroke: var(--color-marketing); }
+.chart .point-revenue { fill: var(--color-temu); }
+.chart .point-marketing { fill: var(--color-marketing); }
+
+.chart .gridline {
+  stroke: var(--color-grid);
+}
+
+/* De minimis line (Scene 7): years with no data are bridged by a dashed line */
+.chart .line-parcels { stroke: var(--color-temu); }
+
+.chart .line-gap {
+  stroke: var(--color-muted);
+  stroke-dasharray: 4 5;
+}
+
+.chart .point-parcels {
+  fill: var(--color-temu);
+  stroke: var(--color-card);
+  stroke-width: 2;
+}
+
+.chart .bar-temu,
+.chart .bar-older {
+  transition: fill 0.4s ease;
+}
+
+.chart .dot {
+  fill: var(--color-dot);
+  stroke: var(--color-card);  /* thin ring so touching dots stay separate */
+  stroke-width: 1;
+  transition: fill 0.4s ease;  /* highlight color fades in */
+}
+
+.chart .zero-line {
+  stroke: var(--color-text);
+  stroke-width: 1;
+}
+
+.chart .average-line {
+  stroke: var(--color-temu);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+.chart .label-strong {
+  font-weight: 700;
+}
+
+.chart .label-muted {
+  fill: var(--color-muted);
+}
+
+/* Small box that shows details when you hover a dot */
+/* Losses chart (Scene 10): a projection is an outline, not a solid bar */
+.chart .bar-projected {
+  fill: var(--color-card);
+  stroke: var(--color-temu);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+/* Margin chart (Scene 6): the light band is the range the sources report */
+.range-band {
+  fill: var(--color-grid);
+}
+
+.chart-tooltip {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  max-width: 15rem;
+  padding: 0.5rem 0.65rem;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.chart-tooltip.is-visible {
+  opacity: 1;
+}
+
+/* ---------- The end: replay button and Works Cited ---------- */
+.ending {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 10vh 5vw 4rem;
+}
+
+.replay {
+  display: grid;
+  justify-items: center;
+  padding-bottom: 12vh;
+}
+
+/* A printed orange stamp, not a UI card: flat color, no shadow */
+.replay-button {
+  padding: 0.85rem 1.8rem;
+  border: 0;
+  border-radius: 99px;
+  background: var(--color-orange);
+  color: var(--color-cream);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.25s ease, translate 0.25s ease;
+}
+
+.replay-button:hover {
+  background: var(--color-ink);
+  translate: 0 -2px;
+}
+
+.replay-button:focus-visible {
+  outline: 3px solid var(--color-cobalt);
+  outline-offset: 4px;
+}
+
+.works-cited h2 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+}
+
+.works-cited h2::before {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 0.25rem;
+  margin-bottom: 1rem;
+  background: var(--color-orange);
+  border-radius: 99px;
+}
+
+.works-cited-list {
+  margin: 0;
+  padding-left: 2.2rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+.works-cited-list li {
+  padding-left: 0.4rem;
+  margin-bottom: 0.85rem;
+}
+
+.works-cited-list li::marker {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  color: var(--color-orange);
+}
+
+.works-cited-list a {
+  color: var(--color-cobalt);
+  overflow-wrap: anywhere;   /* long links break instead of running off the page */
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+/* =========================================================
+   Phones and narrow windows
+   The stage and the chart stick to the top of the screen.
+   The text cards scroll in the band below and slide UNDER them,
+   so text never covers the stage or the chart.
+   ========================================================= */
+@media (max-width: 44rem) {
+  .chart-title {
+    font-size: 0.85rem;
+  }
+
+  .chart-source {
+    font-size: 0.65rem;
+  }
+
+  .step p {
+    font-size: 1rem;
+  }
+
+  .price-tag {
+    min-width: 0;
+    padding: 0.3rem 0.5rem;
+  }
+
+  .price-tag-value {
+    font-size: 1.1rem;
+  }
+
+  .chip {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+  }
+
+  .chain-node {
+    padding: 0.2rem 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .chain-markup,
+  .chain-note {
+    display: inline;
+    font-size: 0.65rem;
+  }
+
+  .chain-price {
+    display: inline;
+    font-size: 0.85rem;
+  }
+
+  .chain-lane-title {
+    margin-bottom: 0.3rem;
+    font-size: 0.65rem;
+  }
+
+  .stamp {
+    font-size: 0.75rem;
+    max-width: 8rem;
+  }
+
+  .customs-tag {
+    font-size: 0.9rem;
+  }
+
+  .route-card {
+    padding: 0.3rem 0.5rem;
+  }
+
+  .route-title {
+    font-size: 0.8rem;
+  }
+
+  .route-text,
+  .route-days {
+    font-size: 0.65rem;
+  }
+
+  .timeline-name {
+    font-size: 0.8rem;
+  }
+
+  .panel-timeline {
+    gap: 0.4rem;
+  }
+
+  .waste-item {
+    height: 0.45rem;
+  }
+
+  .waste-item--box { width: 3.5rem; }
+  .waste-item--bag { width: 3rem; }
+
+  .refund-note {
+    padding: 0.4rem 0.6rem;
+  }
+
+  .refund-text {
+    font-size: 0.75rem;
+  }
+
+  .receipt-spot {
+    top: 12%;
+  }
+
+  .receipt-paper {
+    top: 21%;
+    padding: 0.5rem 0.7rem 0.8rem;
+    font-size: 0.62rem;
+  }
+
+  .receipt-line.is-printed {
+    padding: 0.05rem 0;
+  }
+
+  .receipt-total {
+    font-size: 0.75rem;
+  }
+
+  /* Start from the top, so nothing is cut off above; shorter details */
+  .panel-list {
+    justify-content: flex-start;
+    gap: 0.35rem;
+  }
+
+  .panel-list .list-name {
+    font-size: 0.8rem;
+  }
+
+  .panel-list .list-detail {
+    font-size: 0.66rem;
+  }
+
+  .panel-list .list-status {
+    display: none !important;
+  }
+
+  .panel-payers .list-name {
+    font-size: 0.95rem;
+  }
+
+  .receipt-order {
+    display: none;
+  }
+
+  /* Not enough room for the details on a phone: dates and events only */
+  .timeline-detail {
+    display: none;
+  }
+
+  .explainer-text {
+    font-size: 0.85rem;
+  }
+
+  .explainer-math dd {
+    font-size: 1.4rem;
+  }
+}
+
+/* People who turn on "reduce motion" get instant changes */
+@media (prefers-reduced-motion: reduce) {
+  .smoke-puff {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  /* The belt stands still (the 3D cases stand still too: script.js) */
+  .conveyor-belt {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   Poster style test (Scene 8 only, for now)
+   Text is set straight on the paper, like captions on a poster:
+   no cards, no borders, no shadows.
+   ========================================================= */
+.scene--poster .scene-header h2 {
+  font-family: var(--font-poster);
+  font-size: clamp(2.6rem, 4.4vw, 4rem);
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--color-cobalt);
+}
+
+.scene--poster .step-text > h3 {
+  margin-bottom: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 3px solid var(--color-faded);
+  font-family: var(--font-poster);
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  transition: color 0.4s ease, border-color 0.4s ease;
+}
+
+.scene--poster .step-text > h3 {
+  color: var(--color-cobalt);
+  border-color: var(--color-cobalt);
+}
+
+.scene--poster .step-text p {
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
+
+/* While a poster scene is on the stage, the stage loses its frame (script.js) */
+.story-stage.is-poster {
+  border-color: transparent;
+  border-radius: 0;
+}
+
+.story-visuals:has(.story-stage.is-poster) .panel-figure {
+  background: var(--color-bg);
+  border: 0;
+  border-radius: 0;
+  border-block: 1px solid #365a9d;
+  box-shadow: none;
+}
+
+.story-visuals:has(.story-stage.is-poster) .chart-title {
+  font-family: var(--font-poster);
+  font-size: 1.4rem;
+}
+
+.panel-timeline.is-visible {
+  justify-content: safe center;
+  overflow-y: auto;
+  pointer-events: auto;
+}
+
+@media (max-width: 44rem) {
+  .panel-timeline.is-visible {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 0.55rem 1.5rem;
+    padding-top: 0.4rem;
+  }
+
+  .panel-timeline::before {
+    display: none;
+  }
+}
+
+/* =========================================================
+   Scene 2, step 4: one composition across the screen
+   (script.js puts .is-flywheel on .story)
+   No frames or cards: the text, the big phone and the flywheel share
+   the cream paper. The phone stands on a soft shadow (script.js) in
+   front of a printed peach sun; the flywheel sits on a halftone disc.
+   ========================================================= */
+/* The printed sun behind the phone: a flat peach disc with uneven ink */
+.story-stage::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: min(92cqw, 74cqh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-peach);
+  -webkit-mask-image: var(--riso-mask);
+  mask-image: var(--riso-mask);
+  -webkit-mask-size: 220px;
+  mask-size: 220px;
+  opacity: 0;
+  translate: -50% -50%;
+  scale: 0.85;
+  transition: opacity 0.6s ease, scale 0.8s ease;
+}
+
+.story.is-flywheel .story-stage::before {
+  opacity: 0.45;
+  scale: 1;
+}
+
+/* Three short orange strokes at the phone's top right, like a "ping" */
+.phone-sparks {
+  position: absolute;
+  /* the phone's half width is about 36% of the stage width (script.js: 0.72) */
+  left: calc(50cqw + min(36cqw, 18cqh));
+  top: calc(50cqh - min(37cqw * 6.2 / 3, 37cqh) - 4cqh);
+  width: min(9cqh, 4.5rem);
+  fill: none;
+  stroke: var(--color-orange);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  opacity: 0;
+  translate: -0.5rem 0.5rem;
+  transition: opacity 0.4s ease 0.6s, translate 0.4s ease 0.6s;
+}
+
+.story.is-flywheel .phone-sparks {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* The flywheel's panel: no card, its title becomes a small kicker */
+.story.is-flywheel .panel-figure {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.story.is-flywheel .chart-title {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-orange);
+}
+
+
+/* =========================================================
+   Compositions
+   ---------------------------------------------------------
+   The canvas (.story-visuals) is the whole screen. Each step names a
+   composition (data-layout, from tools/build_story.py); script.js copies
+   the active step's composition onto .story. A composition sets:
+     --stage-l/t/w/h   where the stage is (the phone, the box, a picture)
+     --panel-l/t/w/h   where the chart is (only shown with .has-panel)
+     --text-l/-w       where the step text is (set on the step too, so a
+                       text that is leaving does not jump)
+   When the composition changes, the stage and the chart move and grow to
+   their new places (the transitions below). Three.js and the charts
+   follow their box's new size (ResizeObserver in script.js).
+   Names: hero = the object alone and large; inset = the object large,
+   the chart beside it; data = the chart leads, the object steps back;
+   wide = a wide diagram or map; plate = a large picture;
+   -l / -r = the text on the left / right.
+   ========================================================= */
+.story,
+.step {
+  --text-l: 7vw;
+  --text-w: 27vw;
+}
+
+.story {
+  --stage-l: 34vw; --stage-t: 0vh; --stage-w: 60vw; --stage-h: 100vh;
+  --panel-l: 70vw; --panel-t: 14vh; --panel-w: 26vw; --panel-h: 72vh;
+  --move: 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.story-stage {
+  left: var(--stage-l);
+  top: var(--stage-t);
+  width: var(--stage-w);
+  height: var(--stage-h);
+  transition: left var(--move), top var(--move), width var(--move), height var(--move);
+}
+
+.data-panel {
+  position: absolute;
+  left: var(--panel-l);
+  top: var(--panel-t);
+  width: var(--panel-w);
+  height: var(--panel-h);
+  opacity: 1;
+  transition: left var(--move), top var(--move), width var(--move), height var(--move),
+    opacity 0.5s ease 0.35s, visibility 0s;
+}
+
+/* No chart in this step: the panel fades away (its last chart stays
+   drawn underneath, so it comes back without redrawing) */
+.story:not(.has-panel) .data-panel {
+  opacity: 0;
+  visibility: hidden;
+  transition: left var(--move), top var(--move), width var(--move), height var(--move),
+    opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.panel-figure {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* hero: the object alone, large, with the text beside it */
+.story[data-layout="hero-l"],
+.step[data-layout="hero-l"] { --text-l: 7vw; --text-w: 27vw; }
+.story[data-layout="hero-l"] {
+  --stage-l: 34vw; --stage-t: 0vh; --stage-w: 60vw; --stage-h: 100vh;
+  --panel-l: 70vw; --panel-t: 14vh; --panel-w: 26vw; --panel-h: 72vh;
+}
+
+.story[data-layout="hero-r"],
+.step[data-layout="hero-r"] { --text-l: 66vw; --text-w: 27vw; }
+.story[data-layout="hero-r"] {
+  --stage-l: 6vw; --stage-t: 0vh; --stage-w: 60vw; --stage-h: 100vh;
+  --panel-l: 4vw; --panel-t: 14vh; --panel-w: 26vw; --panel-h: 72vh;
+}
+
+/* inset: the object moves aside and the chart comes in next to it */
+.story[data-layout="inset-l"],
+.step[data-layout="inset-l"] { --text-l: 5vw; --text-w: 25vw; }
+.story[data-layout="inset-l"] {
+  --stage-l: 30vw; --stage-t: 0vh; --stage-w: 33vw; --stage-h: 100vh;
+  --panel-l: 64vw; --panel-t: 12vh; --panel-w: 32vw; --panel-h: 76vh;
+}
+
+.story[data-layout="inset-r"],
+.step[data-layout="inset-r"] { --text-l: 70vw; --text-w: 25vw; }
+.story[data-layout="inset-r"] {
+  --stage-l: 36vw; --stage-t: 0vh; --stage-w: 34vw; --stage-h: 100vh;
+  --panel-l: 4vw; --panel-t: 12vh; --panel-w: 31vw; --panel-h: 76vh;
+}
+
+/* data: the chart grows large, the object steps back (smaller, further in) */
+.story[data-layout="data-l"],
+.step[data-layout="data-l"] { --text-l: 5vw; --text-w: 24vw; }
+.story[data-layout="data-l"] {
+  --stage-l: 29vw; --stage-t: 14vh; --stage-w: 19vw; --stage-h: 72vh;
+  --panel-l: 49vw; --panel-t: 9vh; --panel-w: 47vw; --panel-h: 82vh;
+}
+
+.story[data-layout="data-r"],
+.step[data-layout="data-r"] { --text-l: 72vw; --text-w: 24vw; }
+.story[data-layout="data-r"] {
+  --stage-l: 51vw; --stage-t: 14vh; --stage-w: 19vw; --stage-h: 72vh;
+  --panel-l: 4vw; --panel-t: 9vh; --panel-w: 47vw; --panel-h: 82vh;
+}
+
+/* wide: the supply chain (Scene 5) and the map (Scene 7) spread out */
+.story[data-layout="wide-l"],
+.step[data-layout="wide-l"] { --text-l: 5vw; --text-w: 25vw; }
+.story[data-layout="wide-l"] {
+  --stage-l: 32vw; --stage-t: 4vh; --stage-w: 65vw; --stage-h: 92vh;
+  --panel-l: 70vw; --panel-t: 14vh; --panel-w: 26vw; --panel-h: 72vh;
+}
+
+.story[data-layout="wide-r"],
+.step[data-layout="wide-r"] { --text-l: 71vw; --text-w: 25vw; }
+.story[data-layout="wide-r"] {
+  --stage-l: 3vw; --stage-t: 4vh; --stage-w: 66vw; --stage-h: 92vh;
+  --panel-l: 4vw; --panel-t: 14vh; --panel-w: 24vw; --panel-h: 72vh;
+}
+
+/* plate: a large picture (the factory, customs). With a chart, the
+   picture makes room and the chart sits at its side like a note. */
+.story[data-layout="plate-l"],
+.step[data-layout="plate-l"] { --text-l: 4vw; --text-w: 23vw; }
+.story[data-layout="plate-l"] {
+  --stage-l: 29vw; --stage-t: calc(50vh - min(68vw / 1.5, 88vh) / 2);
+  --stage-w: 68vw; --stage-h: min(68vw / 1.5, 88vh);
+  --panel-l: 79vw; --panel-t: 18vh; --panel-w: 18vw; --panel-h: 64vh;
+}
+
+.story[data-layout="plate-l"].has-panel {
+  --stage-l: 29vw; --stage-t: calc(50vh - min(42vw / 1.2, 88vh) / 2);
+  --stage-w: 42vw; --stage-h: min(42vw / 1.2, 88vh);
+  --panel-l: 73vw; --panel-t: 12vh; --panel-w: 24vw; --panel-h: 76vh;
+}
+
+.story[data-layout="plate-r"],
+.step[data-layout="plate-r"] { --text-l: 73vw; --text-w: 23vw; }
+.story[data-layout="plate-r"] {
+  --stage-l: 3vw; --stage-t: calc(50vh - min(66vw / 1.5, 88vh) / 2);
+  --stage-w: 66vw; --stage-h: min(66vw / 1.5, 88vh);
+  --panel-l: 3vw; --panel-t: 12vh; --panel-w: 24vw; --panel-h: 76vh;
+}
+
+.story[data-layout="plate-r"].has-panel {
+  --stage-l: 28vw; --stage-t: calc(50vh - min(40vw / 1.2, 88vh) / 2);
+  --stage-w: 40vw; --stage-h: min(40vw / 1.2, 88vh);
+}
+
+/* the portrait picture at the front door (Scene 9): it keeps its 3 : 4
+   shape; the chart stands to its right */
+.story[data-layout="portrait-l"],
+.step[data-layout="portrait-l"] { --text-l: 4vw; --text-w: 25vw; }
+.story[data-layout="portrait-l"] {
+  --stage-w: min(68vh, 38vw);
+  --stage-h: calc(var(--stage-w) * 4 / 3);
+  --stage-l: calc(31vw + (100vw - 31vw - var(--stage-w)) / 2 - 2vw);
+  --stage-t: calc(50vh - var(--stage-h) / 2);
+  --panel-l: calc(32vw + var(--stage-w) + 3vw);
+  --panel-t: 16vh;
+  --panel-w: calc(100vw - 32vw - var(--stage-w) - 6vw);
+  --panel-h: 68vh;
+}
+
+.story[data-layout="portrait-l"].has-panel {
+  --stage-l: 32vw;
+}
+
+/* the receipt (Scene 10): the receipt in the middle, the notes on the
+   left, the text on the right */
+.story[data-layout="receipt-r"],
+.step[data-layout="receipt-r"] { --text-l: 70vw; --text-w: 26vw; }
+.story[data-layout="receipt-r"] {
+  --stage-l: 34vw; --stage-t: 0vh; --stage-w: 34vw; --stage-h: 100vh;
+  --panel-l: 4vw; --panel-t: 12vh; --panel-w: 28vw; --panel-h: 76vh;
+}
+
+.story[data-layout="receipt-r"]:not(.has-panel) {
+  --stage-l: 18vw; --stage-w: 48vw;
+}
+
+/* the 4Ps: the big phone (left) and the flywheel (right), the line of
+   text above the phone, the explanation under the flywheel */
+.story[data-layout="flywheel"],
+.step[data-layout="flywheel"] { --text-l: 4vw; --text-w: 22vw; }
+.story[data-layout="flywheel"] {
+  --stage-l: 26vw; --stage-t: 4vh; --stage-w: 22vw; --stage-h: 92vh;
+  --panel-l: 48vw; --panel-t: 4vh; --panel-w: 50vw; --panel-h: 92vh;
+}
+
+.step--flywheel .step-text p {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 0.6rem + 1.4vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+/* The flywheel and its explanation share the panel */
+.panel-strategy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+.panel-strategy .flywheel {
+  width: min(100cqw / 1.42, 100cqh - 9rem);
+}
+
+.flywheel-caption {
+  max-width: 44rem;
+  margin: 0;
+  font-size: clamp(0.92rem, 0.5rem + 0.6vw, 1.08rem);
+  line-height: 1.5;
+  color: var(--color-text);
+  opacity: 0;
+  translate: 0 0.6rem;
+  transition: opacity 0.6s ease, translate 0.6s ease;
+}
+
+/* script.js shows it when the ring is closed */
+.panel-strategy.is-complete .flywheel-caption {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* A narrower desktop window: the text gets a little more room */
+@media (max-width: 70rem) {
+  .story[data-layout="hero-l"], .step[data-layout="hero-l"] { --text-l: 4vw; --text-w: 29vw; }
+  .story[data-layout="hero-r"], .step[data-layout="hero-r"] { --text-l: 67vw; --text-w: 29vw; }
+  .story[data-layout="inset-l"], .step[data-layout="inset-l"],
+  .story[data-layout="data-l"], .step[data-layout="data-l"],
+  .story[data-layout="wide-l"], .step[data-layout="wide-l"],
+  .story[data-layout="plate-l"], .step[data-layout="plate-l"],
+  .story[data-layout="portrait-l"], .step[data-layout="portrait-l"] { --text-l: 4vw; --text-w: 25vw; }
+  .story[data-layout="flywheel"], .step[data-layout="flywheel"] { --text-l: 4vw; --text-w: 22vw; }
+  .story[data-layout="inset-r"], .step[data-layout="inset-r"],
+  .story[data-layout="data-r"], .step[data-layout="data-r"],
+  .story[data-layout="wide-r"], .step[data-layout="wide-r"],
+  .story[data-layout="plate-r"], .step[data-layout="plate-r"],
+  .story[data-layout="receipt-r"], .step[data-layout="receipt-r"] { --text-l: 70vw; --text-w: 27vw; }
+}
+
+/* A phone (too narrow to set things side by side): the stage on top,
+   the chart under it, the text in the bottom band */
+@media (max-width: 44rem) {
+  .story[data-layout],
+  .step[data-layout] { --text-l: 5vw; --text-w: 90vw; }
+  .story[data-layout],
+  .story[data-layout].has-panel {
+    --stage-l: 0vw; --stage-t: 0vh; --stage-w: 100vw; --stage-h: 46vh;
+    --panel-l: 4vw; --panel-t: 46vh; --panel-w: 92vw; --panel-h: 24vh;
+  }
+  .story[data-layout]:not(.has-panel) { --stage-h: 64vh; }
+  .step-text {
+    top: auto;
+    bottom: 3vh;
+    max-height: 27vh;
+    overflow-y: auto;
+    translate: 0 1rem;
+  }
+  .story.is-in-view .step.is-active .step-text { translate: 0 0; }
+  .story:not(.has-panel) .step-text { max-height: 33vh; }
+  .step-text p { font-size: 0.95rem; }
+  .scene-header { display: none; }
+  .flywheel-caption { display: none; }
+}
+
+/* When the chart leads, the phone is small: its price tags would cover it */
+.story[data-layout^="data"] .price-tag {
+  opacity: 0;
+}
+
+/* ---------- New charts: stacked area, dumbbell, heatmap, waffle ---------- */
+/* PDD revenue by source (stacked area): transaction services in Temu orange,
+   online marketing services in a pale cobalt */
+.chart .area-online { fill: #b9c5ef; }
+.chart .area-transactions { fill: var(--color-temu); }
+.chart .label-on-area { fill: var(--color-cream); }
+
+/* Temu vs Amazon per product (dumbbell) */
+.chart .dumbbell-line {
+  stroke: var(--color-faded);
+  stroke-width: 2;
+}
+.chart .dumbbell-temu { fill: var(--color-temu); }
+.chart .dumbbell-amazon { fill: var(--color-amazon); }
+.chart .dumbbell-hit { fill: transparent; }
+.chart .dumbbell.is-phone-case .dumbbell-line {
+  stroke: var(--color-temu);
+  stroke-width: 3;
+}
+.chart .dumbbell.is-exception .dumbbell-line {
+  stroke: var(--color-ink);
+  stroke-dasharray: 3 3;
+}
+.chart .dumbbell:hover .dumbbell-line { stroke: var(--color-ink); }
+.chart .dumbbell-note {
+  font-size: 0.78rem;
+}
+
+/* Prices by category and store (heatmap): the paper shows between cells */
+.chart .heatmap-cell {
+  stroke: var(--color-bg);
+  stroke-width: 2;
+}
+.chart .heatmap-value {
+  font-size: 0.8rem;
+  font-weight: 700;
+  fill: var(--color-ink);
+}
+.chart .heatmap-value.is-dark { fill: var(--color-cream); }
+.chart .heatmap-row { font-size: 0.8rem; }
+
+/* A share out of 100 (waffle): filled squares in Temu orange */
+.chart .waffle-value {
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 4.5vw, 4rem);
+  font-weight: 800;
+  fill: var(--color-temu);
+}
+.chart .waffle-cell {
+  fill: #e3dccf;
+  transition: fill 0.25s ease;
+}
+.chart .waffle-cell.is-on { fill: var(--color-temu); }

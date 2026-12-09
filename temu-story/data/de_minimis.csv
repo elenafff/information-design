@@ -1,0 +1,8 @@
+fiscal_year,shipments_millions,declared_value_usd_b,yoy_change_pct,note,source
+2016,220.0,,,Threshold raised from $200 to $800,U.S. CBP - TODO add link
+2020,636.7,67.0,,,U.S. CBP - TODO add link (check: declared value is higher than 2021)
+2021,771.5,43.5,21.2,,U.S. CBP - TODO add link
+2022,685.4,46.5,-11.2,,U.S. CBP - TODO add link
+2023,1000.0,54.5,45.9,,U.S. CBP - TODO add link
+2024,1360.0,64.6,36.0,Peak year,U.S. CBP - TODO add link
+2025,942.5,48.1,-30.7,After de minimis suspended for China,U.S. CBP - TODO add link

@@ -1,0 +1,61 @@
+item_id,category,item_name,temu_price_usd,amazon_price_usd,walmart_price_usd,temu_eta_days,amazon_eta_days,walmart_eta_days,temu_fulfillment_type,match_tier,diff_vs_amazon_usd,pct_diff_vs_amazon,diff_vs_walmart_usd,pct_diff_vs_walmart
+ELEC-01,Electronics,"Braided USB-C to USB-C Fast Charging Cable (2-Pack, 6ft)",3.49,9.99,11.88,9,2,1,Cross-Border Air,Close Match,-6.50,-65.07,-8.39,-70.62
+ELEC-02,Electronics,Magnetic Wireless Car Charger Air Vent Mount,7.89,21.99,19.97,8,2,1,Cross-Border Air,Close Match,-14.10,-64.12,-12.08,-60.49
+ELEC-03,Electronics,True Wireless Bluetooth 5.3 Earbuds with LED Case,8.49,24.99,22.88,8,1,2,Cross-Border Air,Close Match,-16.50,-66.03,-14.39,-62.89
+ELEC-04,Electronics,Adjustable Foldable Aluminum Desktop Phone Stand,2.79,8.99,9.48,9,1,0,Cross-Border Air,Close Match,-6.20,-68.97,-6.69,-70.57
+ELEC-05,Electronics,LED Ring Light 10-Inch with Tripod Stand & Remote,11.99,26.99,24.99,4,2,2,US Local Warehouse,Close Match,-15.00,-55.58,-13.00,-52.02
+ELEC-06,Electronics,Silicone Protective Case for iPhone 15 Pro,1.89,9.99,12.98,9,1,0,Cross-Border Air,Close Match,-8.10,-81.08,-11.09,-85.44
+ELEC-07,Electronics,Tempered Glass Screen Protector (3-Pack),1.99,7.99,8.98,8,1,0,Cross-Border Air,Close Match,-6.00,-75.09,-6.99,-77.84
+ELEC-08,Electronics,Portable Mini Handheld USB Rechargeable Fan,4.29,12.99,11.97,8,2,1,Cross-Border Air,Close Match,-8.70,-66.97,-7.68,-64.16
+ELEC-09,Electronics,65W 3-Port GaN USB-C Wall Charger Block,12.49,25.99,27.99,5,2,1,US Local Warehouse,Close Match,-13.50,-51.94,-15.50,-55.38
+ELEC-10,Electronics,Anker Soundcore 2 Portable Bluetooth Speaker,38.99,39.99,39.99,4,1,0,US Local Warehouse,Identical Brand,-1.00,-2.50,-1.00,-2.50
+HOME-01,Home & Kitchen,Disposable Air Fryer Parchment Paper Liners (100-Pack),3.29,8.99,9.98,8,1,0,Cross-Border Air,Close Match,-5.70,-63.40,-6.69,-67.03
+HOME-02,Home & Kitchen,Stainless Steel Digital Kitchen Food Scale (11lb),5.49,11.99,12.97,7,1,0,Cross-Border Air,Close Match,-6.50,-54.21,-7.48,-57.67
+HOME-03,Home & Kitchen,Handheld Milk Frother Whisk with Stand,2.99,9.99,10.48,8,1,0,Cross-Border Air,Close Match,-7.00,-70.07,-7.49,-71.47
+HOME-04,Home & Kitchen,Silicone Cooking Utensil Set (12-Piece with Holder),9.49,22.99,24.97,4,2,1,US Local Warehouse,Close Match,-13.50,-58.72,-15.48,-61.99
+HOME-05,Home & Kitchen,Under-Sink 2-Tier Sliding Organizer Rack,11.29,23.99,21.98,4,2,1,US Local Warehouse,Close Match,-12.70,-52.94,-10.69,-48.64
+HOME-06,Home & Kitchen,Motion Sensor LED Under-Cabinet Light Strip (2-Pack),6.49,16.99,17.88,8,2,2,Cross-Border Air,Close Match,-10.50,-61.80,-11.39,-63.70
+HOME-07,Home & Kitchen,Vacuum Storage Compression Bags (6-Pack with Pump),6.99,15.99,14.97,7,2,0,Cross-Border Air,Close Match,-9.00,-56.29,-7.98,-53.31
+HOME-08,Home & Kitchen,"Microfiber Cleaning Cloths Roll (20-Pack, Washable)",3.89,10.99,9.98,8,1,0,Cross-Border Air,Close Match,-7.10,-64.60,-6.09,-61.02
+HOME-09,Home & Kitchen,Automatic Soap Dispenser Touchless Sensor (12oz),7.99,18.99,19.97,5,2,1,US Local Warehouse,Close Match,-11.00,-57.93,-11.98,-59.99
+HOME-10,Home & Kitchen,40oz Insulated Stainless Steel Tumbler with Handle & Straw,8.99,19.99,17.98,4,1,0,US Local Warehouse,Close Match,-11.00,-55.03,-8.99,-50.00
+HOME-11,Home & Kitchen,Collapsible Silicone Colander Over-the-Sink Strainer,4.49,12.99,11.97,8,2,1,Cross-Border Air,Close Match,-8.50,-65.43,-7.48,-62.49
+HOME-12,Home & Kitchen,Bamboo Drawer Organizer Expandable Cutlery Tray,10.49,21.99,19.98,4,2,0,US Local Warehouse,Close Match,-11.50,-52.30,-9.49,-47.50
+APPR-01,Apparel & Footwear,Men's Quick-Dry Athletic Running Shorts (3-Pack),13.49,28.99,26.98,8,2,1,Cross-Border Air,Close Match,-15.50,-53.47,-13.49,-50.00
+APPR-02,Apparel & Footwear,Women's High-Waisted Yoga Leggings with Pockets,6.99,19.99,16.98,8,2,0,Cross-Border Air,Close Match,-13.00,-65.03,-9.99,-58.83
+APPR-03,Apparel & Footwear,Unisex Cushioned Ankle Athletic Socks (10-Pair Pack),4.79,13.99,12.98,7,1,0,Cross-Border Air,Close Match,-9.20,-65.76,-8.19,-63.10
+APPR-04,Apparel & Footwear,EVA Cloud Cushion Indoor/Outdoor Pillow Slides,4.99,16.99,14.98,8,2,0,Cross-Border Air,Close Match,-12.00,-70.63,-9.99,-66.69
+APPR-05,Apparel & Footwear,Polarized Classic Wayfarer Sunglasses (2-Pack),3.49,13.99,12.88,9,1,0,Cross-Border Air,Close Match,-10.50,-75.05,-9.39,-72.90
+APPR-06,Apparel & Footwear,Men's Minimalist RFID Blocking Slim Wallet,3.99,14.99,13.97,8,1,1,Cross-Border Air,Close Match,-11.00,-73.38,-9.98,-71.44
+APPR-07,Apparel & Footwear,Women's Oversized Lightweight Knit Cardigan,12.99,29.99,24.98,8,2,2,Cross-Border Air,Close Match,-17.00,-56.69,-11.99,-48.00
+APPR-08,Apparel & Footwear,Adjustable Cotton Washed Vintage Baseball Cap,2.89,11.99,9.98,8,1,0,Cross-Border Air,Close Match,-9.10,-75.90,-7.09,-71.04
+APPR-09,Apparel & Footwear,Waterproof Lightweight Packable Rain Poncho (2-Pack),3.79,11.99,10.98,8,2,0,Cross-Border Air,Close Match,-8.20,-68.39,-7.19,-65.48
+APPR-10,Apparel & Footwear,Canvas Crossbody Tote Bag with Zipper,5.99,16.99,15.98,7,2,1,Cross-Border Air,Close Match,-11.00,-64.74,-9.99,-62.52
+BEAU-01,Beauty & Personal Care,Makeup Brush Set (14-Piece Synthetic Kabuki Brushes),3.49,9.99,11.98,8,1,0,Cross-Border Air,Close Match,-6.50,-65.07,-8.49,-70.87
+BEAU-02,Beauty & Personal Care,Hydrocolloid Acne Pimple Patches (144-Count),2.49,8.99,7.98,7,1,0,Cross-Border Air,Close Match,-6.50,-72.30,-5.49,-68.80
+BEAU-03,Beauty & Personal Care,"Satin Silk Pillowcase Set (2-Pack, Queen Size)",3.99,9.99,10.98,8,1,0,Cross-Border Air,Close Match,-6.00,-60.06,-6.99,-63.66
+BEAU-04,Beauty & Personal Care,Electric Rechargeable Waterproof Facial Cleansing Brush,6.49,17.99,18.97,8,2,1,Cross-Border Air,Close Match,-11.50,-63.92,-12.48,-65.79
+BEAU-05,Beauty & Personal Care,Stainless Steel Nail Clipper & Manicure Kit (16-Piece),3.79,9.99,10.48,8,1,0,Cross-Border Air,Close Match,-6.20,-62.06,-6.69,-63.84
+BEAU-06,Beauty & Personal Care,Matte Claw Hair Clips Neutral Colors (6-Pack),1.99,7.99,6.98,7,1,0,Cross-Border Air,Close Match,-6.00,-75.09,-4.99,-71.49
+BEAU-07,Beauty & Personal Care,Travel Toiletry Bottles Leakproof Silicone Set (4-Pack),2.89,8.99,7.97,8,1,0,Cross-Border Air,Close Match,-6.10,-67.85,-5.08,-63.74
+BEAU-08,Beauty & Personal Care,Cordless Hair Trimmer & Beard Grooming Kit,9.99,23.99,24.97,5,2,0,US Local Warehouse,Close Match,-14.00,-58.36,-14.98,-59.99
+SPRT-01,Sports & Fitness,Fabric Resistance Bands Set for Legs & Glutes (3-Pack),4.49,12.99,11.98,8,1,0,Cross-Border Air,Close Match,-8.50,-65.43,-7.49,-62.52
+SPRT-02,Sports & Fitness,High-Density Foam Roller for Muscle Massage (18-Inch),7.49,15.99,14.97,4,2,0,US Local Warehouse,Close Match,-8.50,-53.16,-7.48,-49.97
+SPRT-03,Sports & Fitness,Adjustable Speed Jump Rope with Ball Bearings,2.69,8.99,7.98,8,1,0,Cross-Border Air,Close Match,-6.30,-70.08,-5.29,-66.29
+SPRT-04,Sports & Fitness,Anti-Fog UV Protection Swim Goggles (2-Pack),4.29,12.99,11.97,8,2,0,Cross-Border Air,Close Match,-8.70,-66.97,-7.68,-64.16
+SPRT-05,Sports & Fitness,Rechargeable LED Headlamp Flashlight Waterproof (2-Pack),6.99,16.99,15.98,7,2,1,Cross-Border Air,Close Match,-10.00,-58.86,-8.99,-56.26
+SPRT-06,Sports & Fitness,TPE Non-Slip Yoga Mat with Carrying Strap (6mm),11.99,21.99,19.98,4,2,0,US Local Warehouse,Close Match,-10.00,-45.48,-7.99,-39.99
+SPRT-07,Sports & Fitness,Insulated Cooler Backpack 30-Can Leakproof,14.99,29.99,27.98,4,2,1,US Local Warehouse,Close Match,-15.00,-50.02,-12.99,-46.43
+SPRT-08,Sports & Fitness,Coleman Sundome 2-Person Camping Tent,68.50,69.99,69.00,4,2,0,US Local Warehouse,Identical Brand,-1.49,-2.13,-0.50,-0.72
+PETS-01,Pet Supplies,Self-Cleaning Slicker Grooming Brush for Dogs & Cats,3.49,11.99,10.98,8,1,0,Cross-Border Air,Close Match,-8.50,-70.89,-7.49,-68.21
+PETS-02,Pet Supplies,Interactive Cat Feather Wand Toy Set (10-Piece),2.99,9.99,8.97,8,1,0,Cross-Border Air,Close Match,-7.00,-70.07,-5.98,-66.67
+PETS-03,Pet Supplies,Leakproof Dog Poop Bags with Dispenser (270-Count),4.79,11.99,10.98,7,1,0,Cross-Border Air,Close Match,-7.20,-60.05,-6.19,-56.38
+PETS-04,Pet Supplies,Washable Plush Calming Donut Dog Bed (24-Inch),10.99,22.99,21.98,4,2,0,US Local Warehouse,Close Match,-12.00,-52.20,-10.99,-50.00
+OFFC-01,Office & Crafts,Acrylic Dual-Tip Paint Markers Set (24 Colors),5.49,13.99,14.97,8,2,1,Cross-Border Air,Close Match,-8.50,-60.76,-9.48,-63.33
+OFFC-02,Office & Crafts,Desktop Cable Management Box Organizer,6.49,14.99,13.98,5,2,1,US Local Warehouse,Close Match,-8.50,-56.70,-7.49,-53.58
+OFFC-03,Office & Crafts,"Thermal Label Printer Stickers (500-Roll, 4x6 Inch)",4.99,11.99,12.98,7,1,2,Cross-Border Air,Close Match,-7.00,-58.38,-7.99,-61.56
+OFFC-04,Office & Crafts,Ergonomic Memory Foam Keyboard Wrist Rest Pad,3.99,10.99,9.98,8,1,0,Cross-Border Air,Close Match,-7.00,-63.69,-5.99,-60.02
+AUTO-01,Automotive,Foldable Windshield Sun Shade Umbrella for Car,5.99,14.99,13.98,8,2,0,Cross-Border Air,Close Match,-9.00,-60.04,-7.99,-57.15
+AUTO-02,Automotive,Car Trunk Organizer Collapsible Multi-Compartment,9.99,19.99,18.97,4,2,0,US Local Warehouse,Close Match,-10.00,-50.03,-8.98,-47.34
+AUTO-03,Automotive,Microfiber Car Wash Mitt & Detailing Brush Kit (5-Pc),4.49,12.99,11.98,8,1,0,Cross-Border Air,Close Match,-8.50,-65.43,-7.49,-62.52
+AUTO-04,Automotive,OBD2 Diagnostic Scanner Code Reader Tool,15.49,13.99,14.98,5,1,1,US Local Warehouse,Close Match,1.50,10.72,0.51,3.40

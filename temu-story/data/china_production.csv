@@ -1,0 +1,8 @@
+metric,value_low,value_high,value_used,unit,source
+Raw materials share of factory (FOB) cost,40,70,40,percent,TODO
+Coastal factory labor cost (Guangdong/Zhejiang),3.50,5.50,3.50,usd_per_hour,TODO
+Coastal factory labor cost (Guangdong/Zhejiang),600,900,600,usd_per_month,TODO
+Normal factory profit margin,8,18,8,percent,TODO
+Supplier net margin on Temu fully managed model,2,5,2,percent,Coresight Research / Earnest Analytics - TODO add link
+China's cost advantage over U.S. manufacturing,5,20,5,percent,Boston Consulting Group - TODO add link
+U.S. manufacturing labor cost (for comparison),TODO,TODO,TODO,usd_per_hour,TODO U.S. Bureau of Labor Statistics
